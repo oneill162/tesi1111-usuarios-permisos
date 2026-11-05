@@ -7,8 +7,10 @@ con dos terminales simuladas: Linux (bash) y Windows (PowerShell).
   - `index.html`: Unidad 3, inciso B · Gestión de Usuarios y Permisos.
   - `unidad3C.html`: Unidad 3, inciso C · Seguridad en Sistemas Operativos, con el Laboratorio 3C
     (Seguridad de Windows, PowerShell y una terminal de práctica de ufw).
+  - `unidad4A.html`: Unidad 4, inciso A · Sistemas Operativos Móviles, con la asignación del
+    Proyecto final y su Fase 1.
 - Navegación del inciso B: `←` `→`, `T` abre el laboratorio, `I` info extra, `F` pantalla completa.
-- Navegación del inciso C: `←` `→`, `I` índice, `F` pantalla completa.
+- Navegación de los incisos 3C y 4A: `←` `→`, `I` índice, `F` pantalla completa.
 
 ## Ejecutar
 
