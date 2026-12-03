@@ -9,8 +9,10 @@ con dos terminales simuladas: Linux (bash) y Windows (PowerShell).
     (Seguridad de Windows, PowerShell y una terminal de práctica de ufw).
   - `unidad4A.html`: Unidad 4, inciso A · Sistemas Operativos Móviles, con la asignación del
     Proyecto final y su Fase 1.
+  - `unidad2C.html`: Unidad 2, inciso C · Instalación de Sistemas Operativos, con tres emuladores
+    (Windows 11, Ubuntu 24.04 y macOS 27) para practicar la instalación y la configuración inicial.
 - Navegación del inciso B: `←` `→`, `T` abre el laboratorio, `I` info extra, `F` pantalla completa.
-- Navegación de los incisos 3C y 4A: `←` `→`, `I` índice, `F` pantalla completa.
+- Navegación de los incisos 2C, 3C y 4A: `←` `→`, `I` índice, `F` pantalla completa.
 
 ## Ejecutar
 
