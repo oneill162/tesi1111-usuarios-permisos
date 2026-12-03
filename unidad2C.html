@@ -538,6 +538,69 @@ table.t2 tr.hl td{background:#CFFAFE}
 .mterm .cs code:hover{background:#0A84FF}
 .mterm .cs span{display:block;color:#aaa;font-size:11.5px;padding:0 4px 3px}
 
+/* ===== administrador de ventanas ===== */
+.tbar,.udock,.utop,.mmenu,.mdock{z-index:9000!important}
+.startm,.mdrop,.uov,.upm{z-index:9100!important}
+.vm .note{z-index:9500}
+.awin.min,.uawin.min,.mawin.min{display:none}
+.wanim{transition:left .24s cubic-bezier(.2,.7,.3,1),top .24s cubic-bezier(.2,.7,.3,1),width .24s cubic-bezier(.2,.7,.3,1),height .24s cubic-bezier(.2,.7,.3,1)}
+.awin.max,.uawin.max{border-radius:0;box-shadow:none}
+.awin .tt{user-select:none}.uawin .tt,.mawin .tt{user-select:none}
+/* Windows */
+.awin .tt .wctl{display:flex;margin-left:auto;margin-right:-6px;align-self:stretch}
+.awin .tt .wctl button{width:46px;height:34px;border-radius:0;background:transparent;color:#111;font:14px "Segoe UI Symbol","Segoe UI",var(--sans);display:flex;align-items:center;justify-content:center}
+.awin .tt .wctl button:hover{background:rgba(0,0,0,.08);color:#111}
+.awin .tt .wctl button.cl:hover{background:#c42b1c;color:#fff}
+.awin:not(.act) .tt{color:#888;background:#fafafa}
+.tbar .tmpb{width:40px;height:38px;padding:0;font-size:20px;background:transparent;border-radius:4px}
+.tbar button.run{position:relative}
+.tbar button.run::after{content:"";position:absolute;left:50%;bottom:2px;width:6px;height:3px;margin-left:-3px;border-radius:2px;background:#8a8a8a}
+.tbar button.run.on::after{width:16px;margin-left:-8px;background:#0067C0}
+/* Ubuntu (GNOME) */
+.uawin .tt .wctl{position:absolute;right:8px;top:7px;display:flex;gap:10px}
+.uawin .tt .wctl button{position:static;width:24px;height:24px;border-radius:50%;padding:0;background:#ddd;color:#333;font-size:12px;line-height:24px;display:flex;align-items:center;justify-content:center}
+.uawin .tt .wctl button:hover{background:#cfcfcf;color:#000}
+.uawin .tt .wctl button.cl:hover{background:#E95420;color:#fff}
+.uawin:not(.act) .tt{color:#999;background:#f4f4f4}
+.udock .tmpb{width:46px;height:46px;padding:0;font-size:24px;background:transparent;border-radius:10px;position:relative}
+.udock .tmpb.run::before{content:"";position:absolute;left:-6px;top:20px;width:4px;height:6px;border-radius:2px;background:#E95420}
+.uov{position:absolute;left:60px;right:0;top:28px;bottom:0;background:rgba(20,20,20,.82);backdrop-filter:blur(6px);color:#fff;padding:22px 30px;display:none;font:14px var(--sans)}
+.uov.on{display:block}
+.uov h4{font:600 13px var(--sans);color:#bbb;margin:0 0 10px;text-transform:uppercase;letter-spacing:.05em}
+.uov .ws{display:flex;gap:14px;flex-wrap:wrap;min-height:90px;margin-bottom:22px}
+.uov .ws button{width:170px;height:96px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px solid transparent}
+.uov .ws button:hover{border-color:#E95420}
+.uov .ws button i{font-style:normal;font-size:30px}
+.uov .ag{display:grid;grid-template-columns:repeat(6,110px);gap:14px}
+.uov .ag button{background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:12px;font-size:13px}
+.uov .ag button:hover{background:rgba(255,255,255,.14)}
+.uov .ag button i{font-style:normal;font-size:40px}
+.uov .srch{width:320px;margin:0 auto 20px;display:block;border-radius:18px;border:0;padding:8px 14px;background:rgba(255,255,255,.15);color:#fff}
+.utop span{cursor:pointer;padding:0 8px;border-radius:12px}.utop span:hover{background:rgba(255,255,255,.15)}
+.upm{position:absolute;right:6px;top:30px;width:240px;background:#2d2d2d;color:#fff;border-radius:14px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none;font:14px var(--sans)}
+.upm.on{display:block}
+.upm div{padding:8px 12px;border-radius:8px;cursor:pointer}.upm div:hover{background:rgba(255,255,255,.12)}
+.upm hr{border:0;border-top:1px solid #444;margin:6px 4px}
+/* macOS */
+.mawin .tt .wctl{position:absolute;left:12px;top:10px;display:flex;gap:8px}
+.mawin .tt .wctl button{width:12px;height:12px;border-radius:50%;padding:0;border:0;color:transparent;font:700 10px/12px -apple-system,var(--sans);display:flex;align-items:center;justify-content:center;background:#ff5f57}
+.mawin .tt .wctl button.mi{background:#febc2e}.mawin .tt .wctl button.mx{background:#28c840}
+.mawin .tt .wctl:hover button{color:rgba(0,0,0,.55)}
+.mawin:not(.act) .tt .wctl:not(:hover) button{background:#d1d1d6}
+.mawin:not(.act) .tt{color:#9a9a9a}
+.mawin.max{border-radius:10px}
+.mdock .mintile{width:50px;height:50px;padding:0;font-size:24px;border-radius:10px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.mdock .mintile:hover{transform:translateY(-6px) scale(1.12)}
+.mmenu > span:not(.r):not(.ap){cursor:default;padding:1px 6px;border-radius:4px}
+.mmenu > span.on,.mmenu > span:not(.r):not(.ap):hover,.mmenu .ap.on{background:rgba(255,255,255,.22)}
+.mdrop div.off{color:#aaa;pointer-events:none}
+.mdrop div kbd{float:right;font:13px -apple-system,var(--sans);color:#888}
+.mdrop div:hover kbd{color:#fff}
+.mwin.zoom{width:94%;transition:width .25s}.mrec .mmenu span[data-rm]{cursor:default;padding:1px 6px;border-radius:4px}.mrec .mmenu span[data-rm]:hover{background:rgba(255,255,255,.22)}.rl i{cursor:pointer}.rl:hover i{box-shadow:inset 0 0 0 6px rgba(0,0,0,.12)}
+.vm .scr.mdesk + .note{bottom:84px}.vm .scr.udesk + .note{left:70px}.vm .scr.wdesk + .note{bottom:56px}
+.vm .note{pointer-events:none}.vm .note .nx{pointer-events:auto;cursor:pointer;opacity:.8;white-space:nowrap;margin-left:6px;text-decoration:underline}
+.mmenu .ap{flex:none!important;width:auto}
+
 .scr.on.wblack,.scr.on.mblack,.scr.on.mopts,.scr.on.mhello{display:flex}
 .dx .list{gap:5px}.dx .list button{font-size:15px;padding:7px 12px}
 .verdict.v3{grid-template-columns:1fr 1fr 1fr}.verdict.v3 div{font-size:17px;padding:11px}.verdict.v3 small{font-size:13px}
@@ -1179,16 +1242,61 @@ segs('fsz','data-v',function(v){fz=v;fsys()});segs('fwh','data-v',function(v){fw
 function mkVM(root,fastBtn,helpBtn){var V={root:root,fast:true,help:true,timers:[],
   later:function(fn,ms){var t=setTimeout(fn,V.fast?Math.max(80,ms/6):ms);V.timers.push(t);return t},
   clear:function(){V.timers.forEach(clearTimeout);V.timers=[]},
-  show:function(html,cls){V.clear2&&V.clear2();root.innerHTML='<div class="scr on '+(cls||'')+'">'+html+'</div>'+(V.help&&V.noteTxt?'<div class="note">'+V.noteTxt+' <span style="opacity:.6">(clic para ocultar)</span></div>':'');return root.firstChild},
-  note:function(t){V.noteTxt=t;var n=root.querySelector('.note');if(!V.help||!t){if(n)n.remove();return}if(!n){n=document.createElement('div');n.className='note';root.appendChild(n)}n.innerHTML=t+' <span style="opacity:.6">(clic para ocultar)</span>'}};
+  show:function(html,cls){V.clear2&&V.clear2();root.innerHTML='<div class="scr on '+(cls||'')+'">'+html+'</div>'+(V.help&&V.noteTxt?'<div class="note">'+V.noteTxt+' <span class="nx">✕ ocultar</span></div>':'');return root.firstChild},
+  note:function(t){V.noteTxt=t;var n=root.querySelector('.note');if(!V.help||!t){if(n)n.remove();return}if(!n){n=document.createElement('div');n.className='note';root.appendChild(n)}n.innerHTML=t+' <span class="nx">✕ ocultar</span>'}};
   root.addEventListener('click',function(e){var n=e.target.closest&&e.target.closest('.note');if(n)n.remove()});
   fastBtn.onclick=function(){V.fast=!V.fast;fastBtn.setAttribute('aria-pressed',V.fast)};
   helpBtn.onclick=function(){V.help=!V.help;helpBtn.setAttribute('aria-pressed',V.help);V.note(V.noteTxt)};
   return V}
-function drag(win,handle,bounds){handle.onpointerdown=function(e){if(e.target.tagName==='BUTTON')return;var st=document.getElementById('stage').getBoundingClientRect(),sc=st.width/1280,sx=e.clientX,sy=e.clientY,ox=win.offsetLeft,oy=win.offsetTop;
-  win.style.zIndex=++drag.z;handle.setPointerCapture(e.pointerId);handle.onpointermove=function(m){win.style.left=Math.max(-200,Math.min(bounds.offsetWidth-80,ox+(m.clientX-sx)/sc))+'px';win.style.top=Math.max(0,Math.min(bounds.offsetHeight-60,oy+(m.clientY-sy)/sc))+'px'};
-  handle.onpointerup=function(){handle.onpointermove=null}};win.onpointerdown=function(){win.style.zIndex=++drag.z}}
+/* ===================== ADMINISTRADOR DE VENTANAS (los tres sistemas) ===================== */
+function drag(win,handle,bounds){handle.onpointerdown=function(e){if(e.button>0||(e.target.closest&&e.target.closest('button,input,select,textarea')))return;
+  var st=document.getElementById('stage').getBoundingClientRect(),sc=st.width/1280,sx=e.clientX,sy=e.clientY,ox=win.offsetLeft,oy=win.offsetTop,moved=false;
+  win._focus?win._focus():(win.style.zIndex=++drag.z);handle.setPointerCapture(e.pointerId);
+  handle.onpointermove=function(m){if(!moved){if(Math.abs(m.clientX-sx)+Math.abs(m.clientY-sy)<5)return;moved=true;
+      if(win.classList.contains('max')&&win._dragOut){win._dragOut(m,sc);ox=win.offsetLeft;oy=win.offsetTop;sx=m.clientX;sy=m.clientY}}
+    win.style.left=Math.max(-200,Math.min(bounds.offsetWidth-80,ox+(m.clientX-sx)/sc))+'px';win.style.top=Math.max(win._minTop||0,Math.min(bounds.offsetHeight-60,oy+(m.clientY-sy)/sc))+'px'};
+  handle.onpointerup=handle.onpointercancel=function(){handle.onpointermove=null}};
+  win.addEventListener('pointerdown',function(){win._focus?win._focus():(win.style.zIndex=++drag.z)})}
 drag.z=30;
+/* o: {w, desk, kind:'win'|'ubu'|'mac', title, icon, bar():botón fijo de la barra, box():contenedor de la barra, before():nodo antes del cual insertar, onFocus, onClose} */
+function wm(o){var w=o.w,desk=o.desk,k=o.kind,tt=w.querySelector('.tt'),c=document.createElement('div'),tmp=null,tile=null,prev=null;
+  c.className='wctl '+k;
+  c.innerHTML=k==='mac'?'<button class="cl" title="Cerrar" aria-label="Cerrar">×</button><button class="mi" title="Minimizar" aria-label="Minimizar">−</button><button class="mx" title="Zoom" aria-label="Zoom">+</button>'
+    :'<button class="mi" title="Minimizar" aria-label="Minimizar">'+(k==='win'?'─':'—')+'</button><button class="mx" title="Maximizar" aria-label="Maximizar">'+(k==='win'?'☐':'□')+'</button><button class="cl" title="Cerrar" aria-label="Cerrar">✕</button>';
+  if(k==='mac')tt.insertBefore(c,tt.firstChild);else tt.appendChild(c);
+  var mx=c.querySelector('.mx');w._minTop=k==='mac'?26:k==='ubu'?28:0;
+  function scale(){var r=desk.getBoundingClientRect();return r.width/desk.offsetWidth||1}
+  function rel(el){var d=desk.getBoundingClientRect(),r=el.getBoundingClientRect(),s=scale();return {x:(r.left-d.left)/s,y:(r.top-d.top)/s,w:r.width/s,h:r.height/s}}
+  function barEl(){var b=o.bar&&o.bar();if(b)return b;if(!tmp&&o.box&&k!=='mac'){tmp=document.createElement('button');tmp.className='tmpb';tmp.title=o.title;tmp.innerHTML=o.icon;tmp.onclick=function(e){e.stopPropagation();w._bar()};o.box().insertBefore(tmp,(o.before&&o.before())||null)}return tmp}
+  function vec(el){if(!el)return 'translateY(120px) scale(.2)';var r=rel(el);return 'translate('+Math.round(r.x+r.w/2-(w.offsetLeft+w.offsetWidth/2))+'px,'+Math.round(r.y+r.h/2-(w.offsetTop+w.offsetHeight/2))+'px) scale(.06)'}
+  function wins(){return [].slice.call(desk.querySelectorAll('.awin,.uawin,.mawin'))}
+  function topOther(){var b=null;wins().forEach(function(x){if(x!==w&&!x.classList.contains('min')&&(!b||+x.style.zIndex>+b.style.zIndex))b=x});return b}
+  function deact(){w.classList.remove('act');var t=topOther();if(t&&t._focus)t._focus();else{wins().forEach(function(x){x.classList.remove('act')});o.onBlur&&o.onBlur()}}
+  function inp(){var i=w.querySelector('.cnt input:not([disabled]):not([type=checkbox])');if(i&&w.dataset.app==='term')setTimeout(function(){i.focus()},30)}
+  w._focus=function(){w.style.zIndex=++drag.z;wins().forEach(function(x){x.classList.toggle('act',x===w)});var b=barEl();if(b)b.classList.add('run');o.onFocus&&o.onFocus()};
+  w._min=function(){if(w.classList.contains('min'))return;var t;
+    if(k==='mac'){tile=document.createElement('button');tile.className='mintile';tile.title=o.title+' (minimizada)';tile.innerHTML=o.icon;tile.onclick=function(e){e.stopPropagation();w._show()};o.box().insertBefore(tile,o.before());t=tile}else t=barEl();
+    var a=w.animate([{transform:'none',opacity:1},{transform:vec(t),opacity:.15}],{duration:k==='mac'?420:260,easing:'cubic-bezier(.5,0,.75,.2)',fill:'forwards'});
+    a.onfinish=function(){w.classList.add('min');a.cancel();deact()}};
+  w._show=function(){if(!w.classList.contains('min')){w._focus();inp();return}var t=k==='mac'?tile:barEl();w.classList.remove('min');w._focus();
+    w.animate([{transform:vec(t),opacity:.15},{transform:'none',opacity:1}],{duration:k==='mac'?380:240,easing:'cubic-bezier(.2,.7,.3,1)'});if(tile){tile.remove();tile=null}inp()};
+  w._bar=function(){if(w.classList.contains('min'))w._show();else if(w.classList.contains('act')&&k!=='mac')w._min();else{w._focus();inp()}};
+  function area(){var W=desk.offsetWidth,H=desk.offsetHeight;return k==='win'?[0,0,W,H-46]:k==='ubu'?[60,28,W-60,H-28]:[0,26,W,H-26-74]}
+  function setMax(on){mx.title=on?(k==='mac'?'Restaurar tamaño':'Restaurar'):(k==='mac'?'Zoom':'Maximizar');if(k==='win')mx.textContent=on?'❐':'☐';if(k==='ubu')mx.textContent=on?'❐':'□';w.classList.toggle('max',on)}
+  w._max=function(){var on=!w.classList.contains('max'),D=area();if(on)prev=[w.style.left,w.style.top,w.style.width,w.style.height];
+    w.classList.add('wanim');if(on){w.style.left=D[0]+'px';w.style.top=D[1]+'px';w.style.width=D[2]+'px';w.style.height=D[3]+'px'}else{w.style.left=prev[0];w.style.top=prev[1];w.style.width=prev[2];w.style.height=prev[3]}
+    setMax(on);setTimeout(function(){w.classList.remove('wanim')},280);w._focus()};
+  w._dragOut=function(m,sc){var d=desk.getBoundingClientRect(),r=w.getBoundingClientRect(),ratio=(m.clientX-r.left)/r.width,pw=parseFloat(prev[2]);
+    w.style.width=prev[2];w.style.height=prev[3];w.style.left=Math.round((m.clientX-d.left)/sc-ratio*pw)+'px';w.style.top=Math.max(w._minTop,Math.round((m.clientY-d.top)/sc-16))+'px';setMax(false)};
+  w._close=function(){var a=w.animate([{transform:'none',opacity:1},{transform:'scale(.94)',opacity:0}],{duration:150,fill:'forwards'});
+    a.onfinish=function(){w.remove();var b=o.bar&&o.bar();if(b)b.classList.remove('run');if(tmp)tmp.remove();if(tile)tile.remove();deact();o.onClose&&o.onClose()}};
+  c.querySelector('.cl').onclick=function(e){e.stopPropagation();w._close()};
+  c.querySelector('.mi').onclick=function(e){e.stopPropagation();w._min()};
+  mx.onclick=function(e){e.stopPropagation();w._max()};
+  tt.addEventListener('dblclick',function(e){if(!e.target.closest('button'))w._max()});
+  if(k==='mac'){var H=desk.offsetHeight-76;if(w.offsetHeight>H-30)w.style.height=(H-30)+'px';if(w.offsetTop+w.offsetHeight>H)w.style.top=Math.max(30,H-w.offsetHeight)+'px'}
+  w._focus();return w}
+
 function missions(el,list,done){el.innerHTML=list.map(function(m){return '<span class="'+(done[m[0]]?'ok':'')+'">'+(done[m[0]]?'✓ ':'○ ')+m[1]+'</span>'}).join('')}
 function fwMenu(V,items,onPick,title){var sel=0;function draw(){var s=V.show('<div style="font-size:22px;font-weight:700">'+title+'</div><div style="margin-top:6px;color:#C9CEE8">Menú de arranque · ↑ ↓ y Enter, o haz clic</div><div style="margin-top:24px;border:3px double #C9CEE8;padding:12px">'+items.map(function(t,i){return '<div class="opt'+(i===sel?' sel':'')+'" data-i="'+i+'">'+t+'</div>'}).join('')+'</div>','fw');
   [].forEach.call(s.querySelectorAll('.opt'),function(o){o.onclick=function(){onPick(+o.dataset.i)}})}draw()}
@@ -1299,12 +1407,7 @@ function wDesk(){W.note('¡Instalado! Completa las misiones de abajo: usa el men
    '<div class="tbar"><button id="wst" title="Inicio">⊞</button>'+['explorer','settings','cmd','control'].map(function(a){return '<button data-app="'+a+'" title="'+WAPPS[a][1]+'">'+WAPPS[a][0]+'</button>'}).join('')+'<div class="tray">'+(WS.drv?'🖧':'📶')+' 🔊 &nbsp;8:42 a. m.<br>03/12/2026</div></div>','wdesk');
   $('wst').onclick=function(e){e.stopPropagation();$('wsm').classList.toggle('on')};s.addEventListener('click',function(e){if(!e.target.closest('#wsm')&&e.target.id!=='wst')$('wsm').classList.remove('on')});
   [].forEach.call(s.querySelectorAll('[data-app]'),function(d){d.onclick=function(){$('wsm').classList.remove('on');wOpen(d.dataset.app)}});
-  $('woff').onclick=function(){W.show('<div class="spin"></div><div>Apagando</div>','wblack');W.later(function(){W.show('<div style="color:#666;font:16px var(--mono)">La máquina virtual está apagada. <button class="wbtn" id="won">Encender</button></div>','wblack');$('won').onclick=function(){W.show('<div class="spin"></div>','wblack');W.later(wDesk,2500)}},1500)}}
-function wOpen(app){var desk=W.root.querySelector('.wdesk');if(!desk)return;var ex=desk.querySelector('.awin[data-app="'+app+'"]');if(ex){ex.style.zIndex=++drag.z;return}
-  var n=desk.querySelectorAll('.awin').length,w=document.createElement('div');w.className='awin';w.dataset.app=app;var sz={cmd:[640,360],control:[620,380],explorer:[620,360],settings:[700,400],devmgr:[520,380],diskmgr:[680,330],notepad:[480,300]}[app];
-  w.style.cssText='left:'+(110+n*30)+'px;top:'+(30+n*24)+'px;width:'+sz[0]+'px;height:'+sz[1]+'px;z-index:'+(++drag.z);
-  w.innerHTML='<div class="tt"><span>'+WAPPS[app][0]+' '+WAPPS[app][1]+'</span><button aria-label="Cerrar">✕</button></div><div class="cnt"></div>';desk.appendChild(w);drag(w,w.querySelector('.tt'),desk);
-  w.querySelector('.tt button').onclick=function(){w.remove()};var c=w.querySelector('.cnt');({explorer:wExplorer,settings:wSettings,devmgr:wDevmgr,diskmgr:wDiskmgr,control:wControl,cmd:wCmd,notepad:function(c){c.innerHTML='<textarea style="width:100%;height:100%;border:0;padding:8px;font:14px Consolas,var(--mono)">Notas de la instalación:\n- Edición: '+esc(WS.ed)+'\n- Equipo: '+esc(WS.pc)+'\n</textarea>'}})[app](c)}
+  $('woff').onclick=function(){W.show('<div class="spin"></div><div>Apagando</div>','wblack');W.later(function(){W.show('<div style="color:#666;font:16px var(--mono)">La máquina virtual está apagada. <button class="wbtn" id="won">Encender</button></div>','wblack');$('won').onclick=function(){W.show('<div class="spin"></div>','wblack');W.later(wDesk,2500)}},1500)};wDeskExtra(s)}
 function wExplorer(c){var used=21.4,tot=WS.parts[WS.main].s;c.innerHTML='<div class="side2"><div class="nav"><div>🏠 Inicio</div><div class="on">💻 Este equipo</div><div>📄 Documentos</div><div>⬇️ Descargas</div><div>🖼️ Imágenes</div></div><div class="bd"><h3>Este equipo</h3><div style="font-weight:600;margin-top:6px">Dispositivos y unidades</div>'+
   '<div style="display:flex;gap:12px;align-items:center;margin-top:8px;padding:8px;border:1px solid #ddd;border-radius:6px;width:300px"><span style="font-size:34px">💽</span><div style="flex:1">Disco local (C:)<div style="height:12px;background:#e5e5e5;margin:4px 0"><div style="height:100%;width:'+(used/tot*100)+'%;background:#26a0da"></div></div><small>'+(tot-used).toFixed(1)+' GB disponibles de '+tot+' GB · NTFS</small></div></div>'+
   '<div style="display:flex;gap:12px;align-items:center;margin-top:8px;padding:8px;border:1px solid #ddd;border-radius:6px;width:300px"><span style="font-size:34px">🔌</span><div>WIN11_ES (D:)<br><small>Memoria USB · 6.1 GB usados · FAT32/NTFS</small></div></div></div></div>'}
@@ -1416,13 +1519,7 @@ function uLogin(){U.note('Pantalla de inicio de sesión (GDM): escribe la contra
 var UAPPS={files:['📁','Archivos'],term:['🖳','Terminal'],settings:['⚙️','Configuración'],store:['🛍️','Centro de aplicaciones'],firefox:['🦊','Firefox']};
 function uDesk(){U.note('¡Bienvenido! Abre la <b>Terminal</b> 🖳 y completa las misiones. A la derecha de la terminal está la <b>lista de comandos</b>: haz clic en uno para escribirlo.');
   var s=U.show('<div class="utop"><span>Actividades</span><span>jue 3 dic  8:45</span><span>🖧 🔊 🔋 ⏻</span></div><div class="udock">'+Object.keys(UAPPS).map(function(a){return '<button data-app="'+a+'" title="'+UAPPS[a][1]+'">'+UAPPS[a][0]+'</button>'}).join('')+'<button class="apps" title="Mostrar aplicaciones">⣿</button></div>','udesk');
-  [].forEach.call(s.querySelectorAll('.udock [data-app]'),function(b){b.onclick=function(){uOpen(b.dataset.app)}});U.later(function(){uOpen('term')},600)}
-function uOpen(app){var desk=U.root.querySelector('.udesk');if(!desk)return;var ex=desk.querySelector('.uawin[data-app="'+app+'"]');if(ex){ex.style.zIndex=++drag.z;return}
-  var n=desk.querySelectorAll('.uawin').length,w=document.createElement('div');w.className='uawin';w.dataset.app=app;var sz={term:[880,385],files:[600,340],settings:[640,380],store:[640,380],firefox:[600,320]}[app];
-  w.style.cssText='left:'+(app==='term'?80:100+n*30)+'px;top:'+(app==='term'?34:50+n*24)+'px;width:'+sz[0]+'px;height:'+sz[1]+'px;z-index:'+(++drag.z);
-  w.innerHTML='<div class="tt">'+(app==='term'?esc(US.user)+'@'+esc(US.host)+': ~':UAPPS[app][1])+'<button aria-label="Cerrar">✕</button></div><div class="cnt"></div>';desk.appendChild(w);drag(w,w.querySelector('.tt'),desk);
-  var db=desk.querySelector('.udock [data-app="'+app+'"]');if(db)db.classList.add('run');
-  w.querySelector('.tt button').onclick=function(){w.remove();if(db)db.classList.remove('run')};var c=w.querySelector('.cnt');({term:uTerm,files:uFiles,settings:uSettings,store:uStore,firefox:function(c){c.innerHTML='<div style="padding:30px;text-align:center"><div style="font-size:60px">🦊</div><h3>Firefox</h3><p>Navegador incluido en Ubuntu. (En la práctica no navegamos.)</p></div>'}})[app](c)}
+  [].forEach.call(s.querySelectorAll('.udock [data-app]'),function(b){b.onclick=function(){uOpen(b.dataset.app)}});uDeskExtra(s);U.later(function(){uOpen('term')},600)}
 function uFiles(c){c.innerHTML='<div class="ufiles"><div class="nav"><div>🏠 Carpeta personal</div><div>🖥️ Escritorio</div><div>📄 Documentos</div><div>⬇️ Descargas</div><div>💽 Otras ubicaciones</div></div><div class="grid">'+Object.keys(US.home).map(function(f){return '<div><i>'+(US.home[f]===1?'📁':'📄')+'</i>'+esc(f)+'</div>'}).join('')+'</div></div>'}
 function uSettings(c){udone('about');c.innerHTML='<div class="side2"><div class="nav"><div>📶 Red</div><div>🔊 Sonido</div><div>👥 Usuarios</div><div class="on">ℹ️ Sistema › Acerca de</div></div><div class="bd"><h3>Acerca de</h3><div class="kv"><span>Nombre del dispositivo</span><span><b>'+esc(US.host)+'</b></span><span>Sistema operativo</span><span>Ubuntu 24.04.1 LTS (64 bits)</span><span>Memoria</span><span>4.0 GiB</span><span>Procesador</span><span>Intel® Core™ i5-12400 × 2</span><span>Disco</span><span>64.0 GB</span><span>Versión de GNOME</span><span>46</span><span>Sistema de ventanas</span><span>Wayland</span><span>Usuarios</span><span>'+[US.user].concat(US.users).map(esc).join(', ')+'</span></div><p style="font-size:13px;color:#555;margin-top:10px">Actualizaciones: '+(US.upgraded?'✅ al día':'⚠ hay actualizaciones pendientes (sudo apt update && sudo apt upgrade)')+'</p></div></div>'}
 var PKGS={vlc:'🎬 VLC · reproductor multimedia',gimp:'🎨 GIMP · editor de imágenes',htop:'📊 htop · monitor del sistema',neofetch:'🐧 neofetch · información del sistema',git:'🌿 git · control de versiones',curl:'🌐 curl · transferencias web',gparted:'💽 GParted · editor de particiones','openssh-server':'🔐 OpenSSH · acceso remoto','libreoffice':'📝 LibreOffice · oficina','net-tools':'🖧 net-tools · ifconfig'};
@@ -1557,6 +1654,50 @@ Kit.quiz($('qz'),[
  ['Vas a reinstalar macOS en una Mac con chip Apple. ¿Cómo debe quedar el disco en la Utilidad de Discos?',['NTFS con MBR','APFS con Mapa de particiones GUID','FAT32 con GUID','ext4 con GPT'],1,'macOS necesita APFS y el esquema GUID; con otro formato el instalador no muestra el disco.']
 ]);
 
+/* ----- ventanas de Windows ----- */
+var WX={recycle:['🗑️','Papelera de reciclaje']};
+function wOpen(app,bar){var desk=W.root.querySelector('.wdesk');if(!desk)return;var ex=desk.querySelector('.awin[data-app="'+app+'"]');if(ex){bar?ex._bar():ex._show();return}
+  var A=WAPPS[app]||WX[app],n=desk.querySelectorAll('.awin').length,w=document.createElement('div');w.className='awin';w.dataset.app=app;var sz={cmd:[640,360],control:[620,380],explorer:[620,360],settings:[700,400],devmgr:[520,380],diskmgr:[680,330],notepad:[480,300],recycle:[520,300]}[app];
+  w.style.cssText='left:'+(110+n*30)+'px;top:'+(30+n*24)+'px;width:'+sz[0]+'px;height:'+sz[1]+'px';
+  w.innerHTML='<div class="tt"><span>'+A[0]+' '+A[1]+'</span></div><div class="cnt"></div>';desk.appendChild(w);drag(w,w.querySelector('.tt'),desk);
+  wm({w:w,desk:desk,kind:'win',title:A[1],icon:A[0],bar:function(){return desk.querySelector('.tbar > [data-app="'+app+'"]')},box:function(){return desk.querySelector('.tbar')},before:function(){return desk.querySelector('.tbar .tray')},
+    onFocus:function(){[].forEach.call(desk.querySelectorAll('.tbar button'),function(b){b.classList.remove('on')});var b=desk.querySelector('.tbar > [data-app="'+app+'"]')||desk.querySelector('.tbar .tmpb[title="'+A[1]+'"]');if(b)b.classList.add('on')}});
+  var c=w.querySelector('.cnt');({explorer:wExplorer,settings:wSettings,devmgr:wDevmgr,diskmgr:wDiskmgr,control:wControl,cmd:wCmd,
+    notepad:function(c){c.innerHTML='<textarea style="width:100%;height:100%;border:0;padding:8px;font:14px Consolas,var(--mono)">Notas de la instalación:\n- Edición: '+esc(WS.ed)+'\n- Equipo: '+esc(WS.pc)+'\n</textarea>'},
+    recycle:function(c){c.innerHTML='<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#666"><div style="font-size:56px">🗑️</div>La Papelera de reciclaje está vacía.</div>'}})[app](c)}
+function wDeskExtra(s){[].forEach.call(s.querySelectorAll('.tbar > [data-app]'),function(b){b.onclick=function(e){e.stopPropagation();$('wsm').classList.remove('on');wOpen(b.dataset.app,true)}});
+  var r=[].filter.call(s.querySelectorAll('.dicon'),function(d){return !d.dataset.app})[0];if(r){r.dataset.app='recycle';r.onclick=function(){wOpen('recycle')}}
+  [].forEach.call(s.querySelectorAll('.dicon'),function(d){d.ondblclick=function(){wOpen(d.dataset.app)}});
+  var f=s.querySelector('#wsm .foot');if(f){var b=document.createElement('button');b.className='wbtn sec';b.textContent='↻ Reiniciar';b.style.marginLeft='auto';b.style.marginRight='8px';f.insertBefore(b,$('woff'));
+    b.onclick=function(){W.show('<div class="spin"></div><div>Reiniciando</div>','wblack');W.later(function(){W.show('<div class="spin"></div>','wblack');W.later(wDesk,2000)},1500)}}}
+
+/* ----- ventanas de Ubuntu ----- */
+function uOpen(app,bar){var desk=U.root.querySelector('.udesk');if(!desk)return;uOv(false);var ex=desk.querySelector('.uawin[data-app="'+app+'"]');if(ex){bar?ex._bar():ex._show();return}
+  var A=UAPPS[app],n=desk.querySelectorAll('.uawin').length,w=document.createElement('div');w.className='uawin';w.dataset.app=app;var sz={term:[880,385],files:[600,340],settings:[640,380],store:[640,380],firefox:[600,320]}[app];
+  w.style.cssText='left:'+(app==='term'?80:100+n*30)+'px;top:'+(app==='term'?34:50+n*24)+'px;width:'+sz[0]+'px;height:'+sz[1]+'px';
+  w.innerHTML='<div class="tt">'+(app==='term'?esc(US.user)+'@'+esc(US.host)+': ~':A[1])+'</div><div class="cnt"></div>';desk.appendChild(w);drag(w,w.querySelector('.tt'),desk);
+  wm({w:w,desk:desk,kind:'ubu',title:A[1],icon:A[0],bar:function(){return desk.querySelector('.udock [data-app="'+app+'"]')},box:function(){return desk.querySelector('.udock')},before:function(){return desk.querySelector('.udock .apps')}});
+  var c=w.querySelector('.cnt');({term:uTerm,files:uFiles,settings:uSettings,store:uStore,firefox:function(c){c.innerHTML='<div style="padding:30px;text-align:center"><div style="font-size:60px">🦊</div><h3>Firefox</h3><p>Navegador incluido en Ubuntu. (En la práctica no navegamos.)</p></div>'}})[app](c)}
+function uOv(on,apps){var o=U.root.querySelector('.uov');if(!o)return;if(on===false||(on===undefined&&o.classList.contains('on'))){o.classList.remove('on');return}
+  var ws=[].slice.call(U.root.querySelectorAll('.uawin'));
+  o.innerHTML='<input class="srch" placeholder="Escriba para buscar" id="uovs">'+(apps?'':'<h4>Ventanas abiertas</h4><div class="ws">'+(ws.length?ws.map(function(w,i){var A=UAPPS[w.dataset.app];return '<button data-w="'+i+'"><i>'+A[0]+'</i>'+A[1]+(w.classList.contains('min')?' (minimizada)':'')+'</button>'}).join(''):'<span style="color:#aaa">No hay ventanas abiertas.</span>')+'</div>')+'<h4>Aplicaciones</h4><div class="ag">'+Object.keys(UAPPS).map(function(a){return '<button data-a="'+a+'"><i>'+UAPPS[a][0]+'</i>'+UAPPS[a][1]+'</button>'}).join('')+'</div>';
+  o.classList.add('on');setTimeout(function(){var i=$('uovs');if(i)i.focus()},30);
+  $('uovs').oninput=function(){var q=this.value.toLowerCase();[].forEach.call(o.querySelectorAll('.ag button'),function(b){b.style.display=b.textContent.toLowerCase().indexOf(q)>=0?'':'none'})};
+  [].forEach.call(o.querySelectorAll('[data-w]'),function(b){b.onclick=function(e){e.stopPropagation();o.classList.remove('on');ws[+b.dataset.w]._show()}});
+  [].forEach.call(o.querySelectorAll('[data-a]'),function(b){b.onclick=function(e){e.stopPropagation();uOpen(b.dataset.a)}});
+  o.onclick=function(e){if(e.target===o)o.classList.remove('on')}}
+function uDeskExtra(s){var sp=s.querySelectorAll('.utop > span');s.insertAdjacentHTML('beforeend','<div class="uov"></div><div class="upm" id="upm"><div data-p="lock">🔒 Bloquear</div><hr><div data-p="logout">Cerrar sesión…</div><div data-p="restart">Reiniciar…</div><div data-p="off">⏻ Apagar…</div></div>');
+  sp[0].onclick=function(e){e.stopPropagation();$('upm').classList.remove('on');uOv()};
+  sp[1].onclick=function(e){e.stopPropagation();U.note('Fecha y hora: jueves 3 de diciembre de 2026. Zona horaria America/Puerto_Rico (AST). Se cambia en Configuración › Sistema › Fecha y hora o con <code>timedatectl</code>.')};
+  sp[2].onclick=function(e){e.stopPropagation();uOv(false);$('upm').classList.toggle('on')};
+  s.addEventListener('click',function(e){if(!e.target.closest('#upm'))$('upm').classList.remove('on')});
+  s.querySelector('.udock .apps').onclick=function(e){e.stopPropagation();var o=s.querySelector('.uov');if(o.classList.contains('on'))uOv(false);else uOv(true,true)};
+  [].forEach.call(s.querySelectorAll('.udock [data-app]'),function(b){b.onclick=function(e){e.stopPropagation();uOpen(b.dataset.app,true)}});
+  [].forEach.call($('upm').querySelectorAll('[data-p]'),function(x){x.onclick=function(e){e.stopPropagation();var p=x.dataset.p;$('upm').classList.remove('on');
+    if(p==='lock'||p==='logout'){uLogin();return}
+    if(p==='restart'){U.show('<div class="ucirc"></div><div>ubuntu</div><div class="udots"><i></i><i></i><i></i><i></i><i></i></div>','usplash');U.later(uLogin,2500);return}
+    U.show('<div style="padding:40px;color:#888;font:16px var(--mono)">El equipo está apagado. <button class="ubtn" id="uon">Encender</button></div>');$('uon').onclick=function(){U.show('<div class="ucirc"></div><div>ubuntu</div><div class="udots"><i></i><i></i><i></i><i></i><i></i></div>','usplash');U.later(uLogin,2500)}}})}
+
 /* ===================== macOS 27 GOLDEN GATE (recreación didáctica) ===================== */
 var M=mkVM($('mvm'),$('m-fast'),$('m-help')),MS,MMIS=[['erase','Borrar el disco (APFS · GUID)'],['inst','Instalar macOS'],['fv','Activar FileVault'],['about','Ver Acerca de esta Mac'],['upd','Actualizar el sistema'],['fw','Activar el firewall'],['user','Crear una cuenta estándar'],['cmd','Usar 3 comandos en la Terminal']];
 function mreset(){M.clear();MS={disk:'raw',vol:'Sin título',fmt:'',scheme:'',showAll:false,dsel:'vol',name:'',acct:'',pass:'',hint:'',host:'',fv:false,key:'',dark:false,upd:0,fw:false,users:[],cmds:{},hist:[],cwd:'~',sudoOk:false,done:{},files:{Documentos:1,Descargas:1,Escritorio:1,'Imágenes':1}};missions($('mmis'),MMIS,MS.done);mOff()}
@@ -1578,7 +1719,7 @@ function mOpts(){M.note('Escoge <b>Opciones</b> y pulsa <b>Continuar</b> para en
     $('moc').onclick=function(){if(sel===0){M.note('Macintosh HD no tiene un sistema instalado. Escoge <b>Opciones</b>.');return}mRecBoot()}}d()}
 function mRecBoot(){M.note('La Mac arranca una pequeña partición de <b>Recuperación</b>, separada del sistema. Con ella se borra el disco y se reinstala macOS.');
   M.show('<div class="mglyph"></div><div class="mbarp"><b id="mrb"></b></div><div style="color:#aaa;font-size:14px">Iniciando la Recuperación de macOS</div>','mblack');var p=0;(function t(){p+=8;var e=$('mrb');if(!e)return;e.style.width=Math.min(p,100)+'%';if(p<100)M.later(t,220);else M.later(mRecLang,400)})()}
-function recShell(inner,title){return '<div class="mmenu"><span class="ap">◉</span><b>Recuperación</b><span>Archivo</span><span>Edición</span><span>Utilidades</span><span>Ventana</span><span class="r"><span>📶</span><span>jue 3 dic  7:40</span></span></div><div class="mwin"><div class="tt"><div class="lights"><i></i><i></i><i></i></div>'+(title||'Recuperación de macOS')+'</div>'+inner+'</div>'}
+function recShell(inner,title){return '<div class="mmenu"><span class="ap" data-rm="0">◉</span><b>Recuperación</b><span data-rm="1">Archivo</span><span data-rm="2">Edición</span><span data-rm="3">Utilidades</span><span data-rm="4">Ventana</span><span class="r"><span>📶</span><span>jue 3 dic  7:40</span></span></div><div class="mdrop" id="mrdp"></div><div class="mwin"><div class="tt"><div class="lights rl"><i data-l="0" title="Cerrar"></i><i data-l="1" title="Minimizar"></i><i data-l="2" title="Zoom"></i></div>'+(title||'Recuperación de macOS')+'</div>'+inner+'</div>'}
 function mRecLang(){var langs=['Español','English','Français','Português'],sel=0;M.note('Escoge el idioma de la Recuperación.');
   function d(){M.show(recShell('<div class="bd"><h2>Selecciona un idioma</h2><div class="mlist" id="mll">'+langs.map(function(l,i){return '<div data-i="'+i+'" class="'+(i===sel?'sel':'')+'">'+l+'</div>'}).join('')+'</div></div><div class="ft"><button class="mbtn" id="mlc">→</button></div>'),'mrec');
     [].forEach.call($('mll').children,function(r){r.onclick=function(){sel=+r.dataset.i;d()}});$('mlc').onclick=mUtil}d()}
@@ -1681,26 +1822,57 @@ function mkKey(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',k=[];for(var i=0;i<6;i
 
 /* ----- escritorio ----- */
 var MAPPS={finder:['🗂️','Finder'],safari:['🧭','Safari'],store:['🛍️','App Store'],settings:['⚙️','Configuración del Sistema'],term:['⌨️','Terminal']};
-function mDesk(){M.note('¡Listo! Completa las misiones. Usa el menú <b>◉</b> (arriba a la izquierda), el <b>Dock</b> de abajo y la <b>Terminal</b>.');
-  var s=M.show('<div class="mmenu"><span class="ap" id="map">◉</span><b id="mapn">Finder</b><span>Archivo</span><span>Edición</span><span>Visualización</span><span>Ir</span><span>Ventana</span><span>Ayuda</span><span class="r"><span>📶</span><span>🔋 100 %</span><span>jue 3 dic  8:10</span></span></div><div class="mdrop" id="mdp"><div data-m="about">Acerca de esta Mac</div><hr><div data-m="settings">Configuración del Sistema…</div><div data-m="store">App Store</div><hr><div data-m="restart">Reiniciar…</div><div data-m="off">Apagar…</div></div><div class="mdock">'+Object.keys(MAPPS).map(function(a){return '<button data-app="'+a+'" title="'+MAPPS[a][1]+'">'+MAPPS[a][0]+'</button>'}).join('')+'<span class="sep"></span><button title="Papelera">🗑️</button></div>','mdesk'+(MS.dark?' dark':''));
-  $('map').onclick=function(e){e.stopPropagation();$('mdp').classList.toggle('on')};s.addEventListener('click',function(){var d=$('mdp');if(d)d.classList.remove('on')});
-  [].forEach.call($('mdp').querySelectorAll('[data-m]'),function(x){x.onclick=function(){$('mdp').classList.remove('on');var m=x.dataset.m;if(m==='off'||m==='restart')mShut(m==='restart');else mOpen(m)}});
-  [].forEach.call(s.querySelectorAll('.mdock [data-app]'),function(b){b.onclick=function(){mOpen(b.dataset.app)}})}
+function mDesk(){M.note('¡Listo! Completa las misiones con el menú <b>◉</b>, los menús de arriba, el <b>Dock</b> y la <b>Terminal</b>. Los botones de color de cada ventana funcionan: <b>rojo</b> cierra, <b>amarillo</b> minimiza al Dock y <b>verde</b> amplía (doble clic en la barra de título también).');
+  var s=M.show('<div class="mmenu"><span class="ap" id="map">◉</span><b id="mapn">Finder</b>'+MMENU.map(function(m,i){return '<span data-mm="'+i+'">'+m+'</span>'}).join('')+'<span class="r"><span>📶</span><span>🔋 100 %</span><span>jue 3 dic  8:10</span></span></div><div class="mdrop" id="mdp"></div><div class="mdock">'+Object.keys(MAPPS).map(function(a){return '<button data-app="'+a+'" title="'+MAPPS[a][1]+'">'+MAPPS[a][0]+'</button>'}).join('')+'<span class="sep"></span><button id="mtrash" title="Papelera">🗑️</button></div>','mdesk'+(MS.dark?' dark':''));
+  var mn=mMenus($('mdp'),s,mAct);
+  $('map').onclick=function(e){e.stopPropagation();mn.open(this,[['Acerca de esta Mac','about'],'-',['Configuración del Sistema…','settings'],['App Store','store'],'-',['Forzar salida…','force',0,'⌥⌘⎋'],'-',['Reposo','sleep'],['Reiniciar…','restart'],['Apagar…','off'],'-',['Bloquear pantalla','lock',0,'⌃⌘Q'],['Cerrar sesión de '+esc(MS.full)+'…','logout',0,'⇧⌘Q']])};
+  [].forEach.call(s.querySelectorAll('[data-mm]'),function(x){x.onclick=function(e){e.stopPropagation();mn.open(x,mMenuItems(+x.dataset.mm))}});
+  [].forEach.call(s.querySelectorAll('.mdock [data-app]'),function(b){b.onclick=function(e){e.stopPropagation();mOpen(b.dataset.app)}});
+  $('mtrash').onclick=function(e){e.stopPropagation();mOpen('trash')}}
+function mMenus(dp,scope,act){var cur=null;
+  function close(){dp.classList.remove('on');cur=null;[].forEach.call(scope.querySelectorAll('.mmenu .on'),function(x){x.classList.remove('on')})}
+  scope.addEventListener('click',function(e){if(!e.target.closest('.mdrop'))close()});
+  return {close:close,open:function(el,items){if(cur===el){close();return}close();cur=el;el.classList.add('on');
+    dp.innerHTML=items.map(function(it){return it==='-'?'<hr>':'<div data-k="'+it[1]+'"'+(it[2]?' class="off"':'')+'>'+it[0]+(it[3]?'<kbd>'+it[3]+'</kbd>':'')+'</div>'}).join('');
+    dp.style.left=Math.max(4,el.offsetLeft-4)+'px';dp.classList.add('on');
+    [].forEach.call(dp.querySelectorAll('[data-k]'),function(x){x.onclick=function(e){e.stopPropagation();close();act(x.dataset.k)}})}}}
+var MMENU=['Archivo','Edición','Visualización','Ir','Ventana','Ayuda'];
+function mActive(){var d=M.root.querySelector('.mdesk');return d&&d.querySelector('.mawin.act:not(.min)')}
+function mMenuItems(i){var a=!mActive();return [
+  [['Nueva ventana de Finder','finder',0,'⌘N'],['Abrir Terminal','term'],'-',['Cerrar ventana','wclose',a,'⌘W']],
+  [['Deshacer','x',1,'⌘Z'],'-',['Cortar','x',1,'⌘X'],['Copiar','x',1,'⌘C'],['Pegar','x',1,'⌘V'],['Seleccionar todo','x',1,'⌘A']],
+  [['Ampliar o reducir (Zoom)','wmax',a],['Entrar a pantalla completa','wmax',a,'⌃⌘F']],
+  [['Aplicaciones','finder',0,'⇧⌘A'],['Utilidades › Terminal','term',0,'⇧⌘U'],['Configuración del Sistema','settings']],
+  [['Minimizar','wmin',a,'⌘M'],['Zoom','wmax',a],'-',['Traer todo al frente','front']],
+  [['Ayuda de macOS','help'],['Atajos de teclado','keys']]][i]}
+function mAct(k){var w=mActive();
+  if(k==='off'||k==='restart')mShut(k==='restart');
+  else if(k==='sleep'){M.show('<div style="color:#444;font-size:14px">(haz clic para despertar la Mac)</div>','mblack');M.root.firstChild.onclick=mLogin}
+  else if(k==='lock'||k==='logout')mLogin();
+  else if(k==='wclose'){if(w)w._close()}else if(k==='wmin'){if(w)w._min()}else if(k==='wmax'){if(w)w._max()}
+  else if(k==='front'){[].slice.call(M.root.querySelectorAll('.mawin')).forEach(function(x){if(x.classList.contains('min'))x._show();else x._focus()})}
+  else if(k==='force')M.note('<b>Forzar salida</b> (⌥⌘Esc) cierra una app que no responde, como el Administrador de tareas en Windows o <code>kill</code> en Linux.');
+  else if(k==='help')M.note('<b>Ayuda de macOS</b>: en el laboratorio, usa la lista de comandos de la Terminal y estas notas.');
+  else if(k==='keys')M.note('Atajos: <b>⌘W</b> cerrar ventana · <b>⌘M</b> minimizar · <b>⌘Q</b> salir de la app · <b>⌘Espacio</b> Spotlight · <b>⌥⌘Esc</b> forzar salida.');
+  else if(k!=='x')mOpen(k)}
 function mShut(restart){M.show('<div class="spin"></div><div>'+(restart?'Reiniciando':'Apagando')+'</div>','mblack');M.later(function(){if(restart){mReboot2();return}M.show('<div style="color:#666;font:16px var(--mono)">La Mac está apagada. <button class="mbtn" id="mon">Encender</button></div>','mblack');$('mon').onclick=mReboot2},1400)}
 function mReboot2(){M.show('<div class="mglyph"></div><div class="mbarp"><b id="mr3"></b></div>','mblack');var p=0;(function t(){p+=10;var e=$('mr3');if(!e)return;e.style.width=p+'%';if(p<100)M.later(t,180);else M.later(mLogin,300)})()}
 function mLogin(){M.note('Pantalla de inicio de sesión'+(MS.fv?': con FileVault, la contraseña también desbloquea el disco cifrado.':'.'));
   M.show('<div style="text-align:center;color:#fff"><div style="font:300 64px -apple-system,var(--sans)">8:12</div><div style="width:90px;height:90px;border-radius:50%;background:#8e8e93;margin:40px auto 10px;display:flex;align-items:center;justify-content:center;font:600 38px var(--sans)">'+esc((MS.full||'U').charAt(0).toUpperCase())+'</div><div style="font-weight:600">'+esc(MS.full)+'</div><input type="password" id="mlp" placeholder="Contraseña" style="margin-top:12px;padding:6px 12px;border-radius:14px;border:0;background:rgba(255,255,255,.25);color:#fff;text-align:center"><div class="merr" id="mle" style="color:#ffb4b4"></div></div>','mdesk'+(MS.dark?' dark':''));
   var i=$('mlp');i.focus();i.onkeydown=function(e){if(e.key!=='Enter')return;if(i.value===MS.pass)mDesk();else{$('mle').textContent='Contraseña incorrecta.';i.value=''}}}
-function mOpen(app){var desk=M.root.querySelector('.mdesk');if(!desk)return;var ex=desk.querySelector('.mawin[data-app="'+app+'"]');if(ex){ex.style.zIndex=++drag.z;return}
-  var n=desk.querySelectorAll('.mawin').length,w=document.createElement('div');w.className='mawin';w.dataset.app=app;
-  var sz={term:[880,360],finder:[620,330],settings:[700,380],store:[600,340],safari:[600,320],about:[380,370]}[app];
-  w.style.cssText='left:'+(app==='term'?60:90+n*28)+'px;top:'+(app==='term'?40:40+n*22)+'px;width:'+sz[0]+'px;height:'+sz[1]+'px;z-index:'+(++drag.z);
-  var title=app==='term'?esc(MS.acct)+' — -zsh — 80×24':app==='about'?'':(MAPPS[app]||['',''])[1];
-  w.innerHTML='<div class="tt"><div class="lights"><i title="Cerrar"></i><i></i><i></i></div>'+title+'</div><div class="cnt"></div>';desk.appendChild(w);drag(w,w.querySelector('.tt'),desk);
-  var db=desk.querySelector('.mdock [data-app="'+app+'"]');if(db)db.classList.add('run');$('mapn').textContent=app==='about'?'Finder':(MAPPS[app]||['','Finder'])[1];
-  w.querySelector('.lights i').onclick=function(){w.remove();if(db)db.classList.remove('run')};var c=w.querySelector('.cnt');
-  ({term:mTerm,finder:mFinder,settings:function(c){mSettings(c,'gen')},about:mAbout,store:mStore,safari:function(c){c.innerHTML='<div style="padding:30px;text-align:center"><div style="font-size:60px">🧭</div><h3>Safari</h3><p>El navegador incluido en macOS. (En la práctica no navegamos.)</p></div>'}})[app](c)}
-function mAbout(c){mdone('about');c.innerHTML='<div class="mabout"><div class="big2">💻</div><h3>MacBook Air</h3><div style="color:#666">13 pulgadas, M3, 2024</div><div class="kv" style="display:grid"><span>Chip</span><span>Apple M3</span><span>Memoria</span><span>16 GB</span><span>Disco de arranque</span><span>'+esc(MS.vol)+'</span><span>Número de serie</span><span>TESI1111LAB01</span><span>macOS</span><span>Golden Gate 27</span></div><button class="mbtn sec" style="margin-top:16px" id="mab">Más información…</button></div>';$('mab').onclick=function(){var d=M.root.querySelector('.mdesk .mawin[data-app="about"]');if(d)d.remove();mOpen('settings')}}
+var MX={about:['💻','Acerca de esta Mac'],trash:['🗑️','Papelera']};
+function mOpen(app){var desk=M.root.querySelector('.mdesk');if(!desk)return;var ex=desk.querySelector('.mawin[data-app="'+app+'"]');if(ex){ex._show();return}
+  var A=MAPPS[app]||MX[app],n=desk.querySelectorAll('.mawin').length,w=document.createElement('div');w.className='mawin';w.dataset.app=app;
+  var sz={term:[880,360],finder:[620,330],settings:[700,380],store:[600,340],safari:[600,320],about:[380,370],trash:[560,300]}[app];
+  w.style.cssText='left:'+(app==='term'?60:90+n*28)+'px;top:'+(app==='term'?40:40+n*22)+'px;width:'+sz[0]+'px;height:'+sz[1]+'px';
+  var title=app==='term'?esc(MS.acct)+' — -zsh — 80×24':app==='about'?'':A[1];
+  w.innerHTML='<div class="tt">'+title+'</div><div class="cnt"></div>';desk.appendChild(w);drag(w,w.querySelector('.tt'),desk);
+  wm({w:w,desk:desk,kind:'mac',title:A[1],icon:A[0],bar:function(){return desk.querySelector('.mdock [data-app="'+app+'"]')},box:function(){return desk.querySelector('.mdock')},before:function(){return $('mtrash')},
+    onFocus:function(){$('mapn').textContent=app==='about'||app==='trash'?'Finder':A[1]},onBlur:function(){var e=$('mapn');if(e)e.textContent='Finder'}});
+  var c=w.querySelector('.cnt');
+  ({term:mTerm,finder:mFinder,settings:function(c){mSettings(c,'gen')},about:mAbout,store:mStore,trash:function(c){c.innerHTML='<div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#888"><div style="font-size:56px">🗑️</div>La Papelera está vacía.</div>'},
+    safari:function(c){c.innerHTML='<div style="padding:30px;text-align:center"><div style="font-size:60px">🧭</div><h3>Safari</h3><p>El navegador incluido en macOS. (En la práctica no navegamos.)</p></div>'}})[app](c)}
+function mAbout(c){mdone('about');c.innerHTML='<div class="mabout"><div class="big2">💻</div><h3>MacBook Air</h3><div style="color:#666">13 pulgadas, M3, 2024</div><div class="kv" style="display:grid"><span>Chip</span><span>Apple M3</span><span>Memoria</span><span>16 GB</span><span>Disco de arranque</span><span>'+esc(MS.vol)+'</span><span>Número de serie</span><span>TESI1111LAB01</span><span>macOS</span><span>Golden Gate 27</span></div><button class="mbtn sec" style="margin-top:16px" id="mab">Más información…</button></div>';$('mab').onclick=function(){var d=M.root.querySelector('.mdesk .mawin[data-app="about"]');if(d)d._close();mOpen('settings')}}
 function mFinder(c){c.innerHTML='<div class="mfind"><div class="nav"><b>Favoritos</b><div>🕘 Recientes</div><div>🅰️ Aplicaciones</div><div>🖥️ Escritorio</div><div>📄 Documentos</div><div>⬇️ Descargas</div><b>Ubicaciones</b><div>💽 '+esc(MS.vol)+'</div></div><div class="grid">'+Object.keys(MS.files).map(function(f){return '<div><i>'+(MS.files[f]===1?'📁':'📄')+'</i>'+esc(f)+'</div>'}).join('')+'</div></div>'}
 function mStore(c){c.innerHTML='<div style="padding:14px"><b>App Store · Descubrir</b><div class="appc" style="padding:10px 0">'+[['📝','Pages','Procesador de texto'],['📊','Numbers','Hojas de cálculo'],['🎬','iMovie','Editor de video'],['🧰','Xcode','Programación']].map(function(a){return '<div><i>'+a[0]+'</i><span><b>'+a[1]+'</b><br>'+a[2]+'</span><button class="mbtn sec">Obtener</button></div>'}).join('')+'</div><p style="font-size:12.5px;color:#555">Para descargar del App Store hace falta una Apple Account. En la práctica no se usa.</p></div>'}
 function mSettings(c,pane){var P=[['wifi','📶 Wi-Fi'],['net','🌐 Red'],['gen','⚙️ General'],['upd','  ⬇️ Actualización de software'],['priv','🔒 Privacidad y seguridad'],['users','👥 Usuarios y grupos']];
@@ -1774,6 +1946,22 @@ function mTerm(c){c.innerHTML='<div class="mterm"><div class="tx" id="mtx"><pre>
     if(c0==='ipconfig'||c0==='ifconfig'){out('Use: ipconfig getifaddr en0');return}
     out('zsh: command not found: '+c0)}
 }
+/* Recuperación: botones de color y menús */
+function mQuitRec(w){if(w.querySelector('.mshe.q'))return;var q=document.createElement('div');q.className='mshe q';q.innerHTML='<b>¿Seguro que quieres salir de la Recuperación de macOS?</b><p style="font-size:12.5px;color:#555;margin-top:6px">La Mac se reiniciará. Si el disco todavía no tiene macOS, volverás a la pantalla de encendido.</p><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="mbtn sec" data-q="0">Cancelar</button><button class="mbtn" data-q="1">Reiniciar</button></div>';
+  w.appendChild(q);q.onclick=function(ev){var b=ev.target.closest('[data-q]');if(!b)return;if(b.dataset.q==='1')mOff();else q.remove()}}
+M.root.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
+  var l=t.closest('.rl i');if(l){var w=l.closest('.mwin'),n=+l.dataset.l;
+    if(n===2)w.classList.toggle('zoom');else if(n===1)M.note('En la Recuperación de macOS no hay Dock, así que la ventana no se puede minimizar.');else mQuitRec(w);return}
+  var m=t.closest('[data-rm]');var dp=M.root.querySelector('#mrdp');if(!dp)return;
+  if(!m){if(!t.closest('#mrdp'))dp.classList.remove('on');return}
+  e.stopPropagation();var i=+m.dataset.rm,its=[[['Disco de arranque…','disk'],'-',['Reiniciar','restart'],['Apagar','off']],[['Salir de Recuperación','quit']],[['Deshacer','x',1],['Copiar','x',1],['Pegar','x',1]],[['Utilidad de Seguridad de Arranque','sec'],['Terminal','term'],['Compartir disco','share']],[['Minimizar','min'],['Zoom','zoom']]][i];
+  if(dp.classList.contains('on')&&dp._for===i){dp.classList.remove('on');return}dp._for=i;
+  dp.innerHTML=its.map(function(it){return it==='-'?'<hr>':'<div data-k="'+it[1]+'"'+(it[2]?' class="off"':'')+'>'+it[0]+'</div>'}).join('');dp.style.left=Math.max(4,m.offsetLeft-4)+'px';dp.classList.add('on');
+  [].forEach.call(dp.querySelectorAll('[data-k]'),function(x){x.onclick=function(ev){ev.stopPropagation();dp.classList.remove('on');var k=x.dataset.k,w=M.root.querySelector('.mwin');
+    if(k==='restart'||k==='quit')mQuitRec(w);else if(k==='off'){M.show('<div style="color:#666;font:16px var(--mono)">La Mac está apagada. <button class="mbtn" id="mon">Encender</button></div>','mblack');$('mon').onclick=mOff}
+    else if(k==='zoom')w.classList.toggle('zoom');else if(k==='min')M.note('En la Recuperación no se puede minimizar.');
+    else M.note({disk:'<b>Disco de arranque</b>: escoge desde qué volumen arranca la Mac. Ahora mismo el disco '+(MS.done.inst?'ya tiene macOS.':'no tiene sistema.'),sec:'<b>Utilidad de Seguridad de Arranque</b>: define si la Mac arranca solo sistemas firmados por Apple (seguridad completa) o permite otros.',term:'La Recuperación incluye una Terminal para técnicos. En esta práctica no se usa: sigue con la Utilidad de Discos y Reinstalar.',share:'<b>Compartir disco</b>: permite leer el disco de esta Mac desde otra Mac con un cable, para rescatar archivos.'}[k])}})},true);
+
 $('m-reset').onclick=mreset;mreset();
 
 Deck.start();
